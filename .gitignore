@@ -2,9 +2,7 @@
 node_modules/
 
 # Banco de dados local (gerado automaticamente ao rodar o servidor)
-database.sqlite
-database.sqlite-shm
-database.sqlite-wal
+database.json
 
 # Variáveis de ambiente
 .env

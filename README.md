@@ -81,17 +81,17 @@ backend-bikepe/
 
 ## 🛠️ Tecnologias utilizadas
 
-- **[Node.js](https://nodejs.org/)** (22+) — ambiente de execução
+- **[Node.js](https://nodejs.org/)** (18+) — ambiente de execução
 - **[Express](https://expressjs.com/)** — framework para criação da API REST
-- **[node:sqlite](https://nodejs.org/api/sqlite.html)** — módulo **nativo** do Node.js para banco de dados SQLite (não exige compilação nativa nem dependências externas como `better-sqlite3` ou `sqlite3`)
+- **`node:fs` / `node:path`** — módulos **nativos** do Node.js usados para persistir os dados em um arquivo `database.json`, sem necessidade de instalar ou configurar um banco de dados externo
 - **[cors](https://www.npmjs.com/package/cors)** — middleware para liberar requisições vindas do aplicativo mobile
 
-> 💡 Optamos pelo módulo `node:sqlite`, nativo do Node.js 22.5+, em vez de pacotes como `better-sqlite3`, justamente para evitar a necessidade de toolchain de compilação (Python, node-gyp, etc.) na máquina de quem for rodar o projeto — bastando apenas ter o Node instalado.
+> 💡 Optamos por um armazenamento simples em arquivo JSON (lido e escrito com os módulos nativos `fs`/`path`) em vez de um banco como SQLite, justamente para evitar qualquer dependência de versão específica do Node ou de compilação nativa (algo comum em pacotes como `better-sqlite3` ou `sqlite3`). O resultado é um projeto que roda em qualquer máquina com Node 18 ou superior, sem nenhuma configuração extra de banco de dados.
 
 ## ⚙️ Como configurar e rodar localmente
 
 ### Pré-requisitos
-- [Node.js](https://nodejs.org/) versão **22.5 ou superior** (necessário para o módulo `node:sqlite`)
+- [Node.js](https://nodejs.org/) versão **18 ou superior**
 
 ### Passo a passo
 
@@ -107,7 +107,7 @@ npm install
 npm start
 ```
 
-O servidor sobe em `http://localhost:3000`. O arquivo `database.sqlite` é criado automaticamente na raiz do projeto na primeira execução — não é necessário nenhuma configuração de banco de dados adicional.
+O servidor sobe em `http://localhost:3000`. O arquivo `database.json` é criado automaticamente na raiz do projeto na primeira execução — não é necessário nenhuma configuração de banco de dados adicional.
 
 ### Testando rapidamente com `curl`
 

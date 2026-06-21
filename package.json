@@ -5,14 +5,14 @@
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node --no-warnings src/server.js",
-    "dev": "node --no-warnings --watch src/server.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
   },
   "keywords": ["recife", "bikepe", "dados-abertos", "react-native", "express"],
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "cors": "^2.8.5",

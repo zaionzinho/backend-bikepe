@@ -11,7 +11,7 @@
 //   GET  /checkins/:id   -> busca um check-in especifico pelo id
 
 const express = require('express');
-const db = require('../db/database');
+const { inserirCheckin, listarCheckins, buscarCheckinPorId } = require('../db/database');
 
 const router = express.Router();
 
@@ -84,30 +84,16 @@ router.post('/checkins', (req, res) => {
     );
   }
 
-  const stmt = db.prepare(`
-    INSERT INTO checkins (
-      estacao_id, estacao_nome, estacao_endereco,
-      estacao_latitude, estacao_longitude,
-      usuario_latitude, usuario_longitude,
-      distancia_metros
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-
-  const resultado = stmt.run(
-    estacaoId,
-    estacaoNome,
-    estacaoEndereco ?? null,
-    estacaoLatitude ?? null,
-    estacaoLongitude ?? null,
-    usuarioLatitude,
-    usuarioLongitude,
-    distanciaMetros
-  );
-
-  // node:sqlite expoe o id da linha inserida em "lastInsertRowid"
-  const checkinCriado = db
-    .prepare('SELECT * FROM checkins WHERE id = ?')
-    .get(resultado.lastInsertRowid);
+  const checkinCriado = inserirCheckin({
+    estacao_id: estacaoId,
+    estacao_nome: estacaoNome,
+    estacao_endereco: estacaoEndereco ?? null,
+    estacao_latitude: estacaoLatitude ?? null,
+    estacao_longitude: estacaoLongitude ?? null,
+    usuario_latitude: usuarioLatitude,
+    usuario_longitude: usuarioLongitude,
+    distancia_metros: distanciaMetros,
+  });
 
   return res.status(201).json(checkinCriado);
 });
@@ -117,11 +103,7 @@ router.post('/checkins', (req, res) => {
  * Retorna todos os check-ins salvos, do mais recente para o mais antigo.
  */
 router.get('/checkins', (_req, res) => {
-  const checkins = db
-    .prepare('SELECT * FROM checkins ORDER BY criado_em DESC')
-    .all();
-
-  return res.json(checkins);
+  return res.json(listarCheckins());
 });
 
 /**
@@ -129,9 +111,7 @@ router.get('/checkins', (_req, res) => {
  * Retorna um unico check-in pelo id. Util para testes e depuracao.
  */
 router.get('/checkins/:id', (req, res) => {
-  const checkin = db
-    .prepare('SELECT * FROM checkins WHERE id = ?')
-    .get(req.params.id);
+  const checkin = buscarCheckinPorId(req.params.id);
 
   if (!checkin) {
     return res.status(404).json({ erro: 'Check-in nao encontrado.' });
