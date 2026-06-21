@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+
+# Banco de dados local (gerado automaticamente ao rodar o servidor)
+database.sqlite
+database.sqlite-shm
+database.sqlite-wal
+
+# Variáveis de ambiente
+.env
+.env.local
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# Editores
+.vscode/
+.idea/

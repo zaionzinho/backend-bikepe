@@ -1,0 +1,21 @@
+{
+  "name": "bikepe-backend",
+  "version": "1.0.0",
+  "description": "Backend para persistir o relacionamento entre a localizacao do usuario e as estacoes de bike do Dados Recife (Bike PE)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --no-warnings --watch src/server.js"
+  },
+  "keywords": ["recife", "bikepe", "dados-abertos", "react-native", "express"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  }
+}
